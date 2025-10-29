@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kindle Cloud Reader Launcher</title>
+    <style>
+        /* Base Styling for the Launcher Screen */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; 
+            background-color: #000; /* Black background for a clean launch */
+            font-family: Arial, sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #launch-message {
+            font-size: 14px;
+            color: #ccc;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="launch-message">
+        Launching Kindle Cloud Reader...<br>
+        (Redirecting to Amazon now)
+    </div>
+
+    <script>
+        // The target URL
+        const KINDLE_URL = "https://read.amazon.com/";
+        
+        // Use a short delay before redirecting. 
+        // This ensures the R1's web environment has initialized.
+        const REDIRECT_DELAY_MS = 100; // 100 milliseconds
+
+        function launchKindleReader() {
+            console.log(`Redirecting to: ${KINDLE_URL}`);
+            // Use window.location.replace to navigate the entire browser window.
+            // This is the only reliable way to bypass Amazon's security headers.
+            window.location.replace(KINDLE_URL);
+        }
+
+        // Wait for a short moment before executing the redirect
+        setTimeout(launchKindleReader, REDIRECT_DELAY_MS);
+    </script>
+</body>
+</html>
